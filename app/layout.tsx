@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -14,7 +14,17 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://driveworthy-bengaluru.creamy-hill-8809.chatgpt.site"),
-  icons: { icon: "/favicon.svg" },
+  applicationName: "Driveworthy",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  appleWebApp: { capable: true, title: "Driveworthy", statusBarStyle: "default" },
+  formatDetection: { telephone: false },
   title: "Driveworthy | The best pre-owned luxury car deals in Bengaluru",
   description: "Compare luxury used cars across Bengaluru, understand fair value, and discover the strongest deals with a transparent score.",
   openGraph: {
@@ -29,6 +39,10 @@ export const metadata: Metadata = {
     description: "Independent, multi-source intelligence for pre-owned luxury cars in Bengaluru.",
     images: ["/og.png"],
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
